@@ -49,14 +49,11 @@ export const siteConfig = {
   },
   /**
    * Privacy-friendly, cookie-less analytics configuration.
-   * Set provider to 'cloudflare' or 'goatcounter' and add your token/site code:
-   *  - Cloudflare Web Analytics: https://dash.cloudflare.com/ -> Web Analytics -> copy token
-   *  - GoatCounter: https://www.goatcounter.com/ -> copy site code (e.g. 'pradutta')
-   * When provider is 'none' or token/code is empty, no analytics script is injected.
+   * Each configured provider (Cloudflare Web Analytics and/or GoatCounter) is
+   * automatically injected when its token/code is non-empty.
    */
   analytics: {
-    provider: 'cloudflare', // 'cloudflare' | 'goatcounter' | 'none'
-    cloudflareToken: '', // paste your Cloudflare Web Analytics beacon token here
-    goatcounterCode: '', // or paste your GoatCounter site code here
+    cloudflareToken: '0b8f58f0a8294ebf973c158eb301f458',
+    goatcounterCode: 'pradutta',
   },
 };
