@@ -1,97 +1,114 @@
-# pradutta.com — Personal Portfolio
+# pradutta.com
 
-**Prachurjya Dutta** · Staff Software Engineer · [pradutta.com](https://pradutta.com)
+Personal site, architecture case studies, and weekly engineering blog for **Prachurjya Dutta** ([pradutta.com](https://pradutta.com)).
 
-## 🚀 Deploy to GitHub Pages + Namecheap
-
-### Step 1 — Create the GitHub Repo
-
-1. Go to [github.com/new](https://github.com/new)
-2. Name it **exactly**: `pradutta.com` (or `prachurjyadutta.github.io` if you prefer)
-3. Set it to **Public**
-4. Click **Create repository**
-
-### Step 2 — Push the files
-
-```bash
-git init
-git add .
-git commit -m "initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/pradutta.com.git
-git push -u origin main
-```
-
-### Step 3 — Enable GitHub Pages
-
-1. Go to your repo → **Settings** → **Pages**
-2. Under **Source**, select **Deploy from a branch**
-3. Select branch: `main` / folder: `/ (root)`
-4. Click **Save**
-5. Under **Custom domain**, type `pradutta.com` and click **Save**
-6. GitHub will verify the domain — wait a minute, then check **Enforce HTTPS** ✓
-
-### Step 4 — Configure Namecheap DNS
-
-1. Log in to [namecheap.com](https://namecheap.com) → **Domain List** → click **Manage** next to `pradutta.com`
-2. Go to the **Advanced DNS** tab
-3. Delete any existing A records and CNAME records for `@` and `www`
-4. Add these **4 A records** (GitHub Pages IPs):
-
-| Type | Host | Value            | TTL  |
-|------|------|------------------|------|
-| A    | @    | 185.199.108.153  | Auto |
-| A    | @    | 185.199.109.153  | Auto |
-| A    | @    | 185.199.110.153  | Auto |
-| A    | @    | 185.199.111.153  | Auto |
-
-5. Add a **CNAME record** for `www`:
-
-| Type  | Host | Value                          | TTL  |
-|-------|------|-------------------------------|------|
-| CNAME | www  | YOUR_USERNAME.github.io.      | Auto |
-
-> Replace `YOUR_USERNAME` with your actual GitHub username.
-
-6. Save all records
-
-### Step 5 — Wait & Verify
-
-- DNS propagation can take **5–30 minutes** (up to 48 hrs worst case)
-- Check propagation at [dnschecker.org](https://dnschecker.org)
-- Once live, visit [https://pradutta.com](https://pradutta.com) — you should see your site over HTTPS
+Zero runtime dependencies. Pure static HTML, CSS, and minimal JavaScript compiled from Markdown via Node.js (`scripts/build.mjs`) and automatically deployed to GitHub Pages on push to `main`.
 
 ---
 
-## 📁 File Structure
+## Publishing a Weekly Blog Post (Push-a-`.md` Workflow)
 
+Create a Markdown file inside `content/blog/` named `YYYY-MM-DD-your-post-slug.md`:
+
+```markdown
+---
+title: "Your Post Title"
+date: 2027-01-08
+summary: "One-to-two sentence summary used on the blog index, homepage, RSS feed, and social cards."
+tags: [Distributed Systems, Agentic AI]
+---
+
+Write standard Markdown here — headings, code fences, tables, blockquotes, and inline SVG diagrams are supported.
 ```
-pradutta.com/
-├── index.html   ← the entire site (single file, self-contained)
-├── CNAME        ← tells GitHub Pages to serve on pradutta.com
-└── README.md    ← this file
-```
 
-The site is a **single self-contained HTML file** — no build step, no dependencies, no Node.js required.
-
-## ✏️ Editing Content
-
-All content, styles, and scripts live in `index.html`. Open it in any text editor.
-
-Key sections to update:
-- **Hero stats** — search `data-target` attributes
-- **Experience** — find the `<article class="timeline-row">` blocks
-- **Projects** — find `<a class="project` blocks in the Work section
-- **Contact email** — search `prachurjya.dutta@gmail.com` and replace
-- **Social links** — search `prachurjyadutta` for LinkedIn/GitHub handles
-
-## 🔄 Updating the Site
+Then commit and push to `main`:
 
 ```bash
-# Edit index.html, then:
-git add index.html
-git commit -m "update: [what you changed]"
+git add content/blog/2027-01-08-your-post-slug.md
+git commit -m "blog: add post title"
 git push
 ```
 
-GitHub Pages automatically redeploys in ~30 seconds.
+GitHub Actions (`.github/workflows/deploy.yml`) automatically builds `dist/` and deploys to `https://pradutta.com`:
+- Generates `/blog/<slug>/index.html` with `BlogPosting` JSON-LD and Open Graph tags
+- Updates `/blog/` and the **Weekly Writing** list on `/`
+- Regenerates `/rss.xml` and `/sitemap.xml`
+
+> Set `draft: true` in frontmatter if you want to commit a work-in-progress post without publishing it yet.
+
+### Confidentiality Convention
+Keep weekly posts and architecture write-ups focused on **generalizable engineering patterns, trade-offs, failure modes, and public metrics**—never confidential employer/client schemas, internal hostnames, or proprietary source code.
+
+---
+
+## One-Time GitHub Pages Setup (Required After Pushing This Redesign)
+
+Because the site now builds Markdown posts into `dist/` via GitHub Actions:
+
+1. Open your repository on GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, switch from *Deploy from a branch* to **GitHub Actions**.
+3. Keep your custom domain set to `pradutta.com` with **Enforce HTTPS** checked (root `CNAME` is automatically copied into `dist/CNAME` on every build).
+
+---
+
+## Enabling Cookie-Less Analytics
+
+Edit `src/site.config.mjs` and paste either a **Cloudflare Web Analytics** token or a **GoatCounter** site code:
+
+```js
+analytics: {
+  provider: 'cloudflare', // 'cloudflare' | 'goatcounter' | 'none'
+  cloudflareToken: 'YOUR_TOKEN_HERE',
+  goatcounterCode: '',
+}
+```
+
+When left empty, no third-party analytics script is emitted.
+
+---
+
+## Local Development
+
+Requires Node.js 20+ (no `npm install` needed):
+
+```bash
+# Build static output into dist/
+npm run build
+
+# Build and start local preview server on http://127.0.0.1:4173
+npm run preview
+```
+
+---
+
+## Repository Layout
+
+```text
+pradutta.com/
+├── .github/workflows/deploy.yml   # Auto-builds and deploys dist/ on push to main
+├── content/blog/                  # Weekly Markdown blog posts
+├── scripts/
+│   ├── build.mjs                  # Static site generator (HTML, RSS, sitemap)
+│   ├── markdown.mjs               # Zero-dependency Markdown + frontmatter compiler
+│   └── preview.mjs                # Local static preview server
+├── src/
+│   ├── site.config.mjs            # Site metadata, social links, analytics config
+│   ├── styles.css                 # Light editorial + dark toggle + print styles
+│   ├── main.js                    # Theme toggle, mobile drawer, copy email
+│   ├── favicon.svg                # Shared monogram favicon
+│   ├── data/case-studies.mjs      # RFC-style architecture case studies & SVG diagrams
+│   └── templates/                 # Layout shell and page templates
+├── CNAME                          # Custom domain (pradutta.com)
+├── og-image.png                   # 1200×630 Open Graph social preview card
+└── robots.txt
+```
+
+---
+
+## Entity & Technical SEO Notes
+
+Every page emits a unified JSON-LD `@graph` connecting `WebSite`, `Person` (`@id: https://pradutta.com/#person`), `TechArticle` (case studies), and `BlogPosting` (blog posts). To maximize search visibility for `"Prachurjya Dutta"` and your technical essays:
+
+- Link `https://pradutta.com` consistently from your GitHub profile, repository homepages (including `docklaw`), and LinkedIn Featured/Contact sections.
+- If cross-posting weekly blog articles to Dev.to, Hashnode, or Medium, set the post's **canonical URL** to `https://pradutta.com/blog/<slug>/`.
+- Submit `https://pradutta.com/sitemap.xml` in Google Search Console after deploying.

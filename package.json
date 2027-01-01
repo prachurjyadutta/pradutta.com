@@ -1,0 +1,14 @@
+{
+  "name": "pradutta.com",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal site, architecture case studies, and weekly engineering blog for Prachurjya Dutta (pradutta.com).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
