@@ -3,19 +3,24 @@ import { escapeHtml } from '../../scripts/markdown.mjs';
 
 function renderAnalyticsSnippet() {
   const { analytics } = siteConfig;
-  if (!analytics || analytics.provider === 'none') return '';
+  if (!analytics) return '';
+  const scripts = [];
 
-  if (analytics.provider === 'cloudflare' && analytics.cloudflareToken) {
-    return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({
-      token: analytics.cloudflareToken,
-    })}'></script>`;
+  if (analytics.cloudflareToken) {
+    scripts.push(
+      `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({
+        token: analytics.cloudflareToken,
+      })}'></script>`
+    );
   }
 
-  if (analytics.provider === 'goatcounter' && analytics.goatcounterCode) {
-    return `<script data-goatcounter="https://${escapeHtml(analytics.goatcounterCode)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`;
+  if (analytics.goatcounterCode) {
+    scripts.push(
+      `<script data-goatcounter="https://${escapeHtml(analytics.goatcounterCode)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+    );
   }
 
-  return '';
+  return scripts.join('\n  ');
 }
 
 export function buildPersonNode() {
