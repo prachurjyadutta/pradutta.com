@@ -61,6 +61,12 @@ export function renderHomePage(posts) {
   <section class="hero">
     <div class="container">
       <div class="hero-top">
+        <div class="hero-portrait">
+          <picture>
+            <source srcset="/assets/portrait.webp" type="image/webp" />
+            <img src="/assets/portrait.jpg" alt="${escapeHtml(siteConfig.name)}" width="176" height="176" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
         <div class="hero-copy">
           <p class="hero-kicker">Distributed Systems &amp; AI Platform Engineering · ${escapeHtml(siteConfig.location.city)}, ${escapeHtml(siteConfig.location.country)}</p>
           <h1>${escapeHtml(siteConfig.name)}</h1>
@@ -70,20 +76,14 @@ export function renderHomePage(posts) {
           <p class="hero-secondary">
             Previously spent <strong>10+ years at Oracle</strong> leading the monolith-to-microservices re-architecture of Oracle’s Customer Data Platform (Java/Spring Boot, Python/FastAPI, Kafka, OpenSearch, Kubernetes on OCI), building a database-native AI agent framework automating FCPA compliance classification, and serving six years as sole technical owner of a 100M+ record master-data platform. Earlier co-founded a D2C startup.
           </p>
+          <div class="hero-links">
+            <a href="#systems">Architecture Case Studies</a>
+            <a href="/blog/">Weekly Engineering Blog</a>
+            <a href="${escapeHtml(siteConfig.social.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="${escapeHtml(siteConfig.social.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
-        <div class="hero-portrait">
-          <picture>
-            <source srcset="/assets/portrait.webp" type="image/webp" />
-            <img src="/assets/portrait.jpg" alt="${escapeHtml(siteConfig.name)}" width="168" height="168" fetchpriority="high" decoding="async" />
-          </picture>
-        </div>
-      </div>
-      <div class="hero-links">
-        <a href="#systems">Architecture Case Studies</a>
-        <a href="/blog/">Weekly Engineering Blog</a>
-        <a href="${escapeHtml(siteConfig.social.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="${escapeHtml(siteConfig.social.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="#contact">Contact</a>
       </div>
       <div class="fact-ledger" aria-label="Career scale highlights">
         <div class="fact-item">
