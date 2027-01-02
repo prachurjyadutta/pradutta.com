@@ -7,7 +7,7 @@ tags: [Distributed Systems, Architecture, API Design, Migrations]
 
 When a downstream team asks for clean access to master customer data during a cloud migration, the default instinct in modern backend engineering is to spin up a new microservice, replicate the tables into its own store, and expose REST endpoints on top.
 
-Sometimes that is the right call. Often—especially during live database tenancy migrations on a 100M+ record master-data platform—it creates a far worse problem than the one you started with.
+Sometimes that is the right call. Often, especially during live database tenancy migrations on a 100M+ record master-data platform, it creates a far worse problem than the one you started with.
 
 ## The Constraint That Ruled Out a Synced Microservice
 
@@ -17,7 +17,7 @@ On paper, a standalone microservice with its own synchronized read/write store l
 
 1. **Dual-write and replication lag:** Downstream Sales Planning workflows make high-stakes decisions; silent drift between the master customer database and a newly introduced service store is far more dangerous than a rejected request.
 2. **Double migration risk:** Moving the underlying database tenancy while also debugging a brand-new CDC or sync pipeline multiplies the blast radius when something stalls.
-3. **Consumer rewrite fatigue:** Three or more downstream teams would have had to absorb schema and endpoint churn twice—once for the interim sync service and again after tenancy consolidation.
+3. **Consumer rewrite fatigue:** Three or more downstream teams would have had to absorb schema and endpoint churn twice: once for the interim sync service and again after tenancy consolidation.
 
 ## The Pattern: A DB-Backed REST Abstraction Layer
 
@@ -35,7 +35,7 @@ Downstream Sales Planning Teams (3+)
    Master Customer Database (Tenancy A → Tenancy B)
 ```
 
-This gave us the decoupling property we actually needed—**consumers never knew or cared which database tenancy held the tables**—without paying the consistency tax of an extra synchronized datastore.
+This gave us the decoupling property we actually needed: **consumers never knew or cared which database tenancy held the tables**, without paying the consistency tax of an extra synchronized datastore.
 
 ## Trade-offs We Explicitly Accepted
 
@@ -50,6 +50,6 @@ When the platform later moved into a ground-up NextGen microservices re-architec
 
 ## Takeaway
 
-> Decoupling consumers from storage topology requires a stable contract—not necessarily a separate database.
+> Decoupling consumers from storage topology requires a stable contract, not necessarily a separate database.
 
-Before introducing a new microservice in front of an existing system of record, ask whether you actually need independent storage scaling right now, or whether you need a clean boundary that survives an upcoming migration. The contract pattern we built for the first tenancy crossing ended up being reused cleanly across subsequent migrations—with zero downstream consumer code changes.
+Before introducing a new microservice in front of an existing system of record, ask whether you actually need independent storage scaling right now, or whether you need a clean boundary that survives an upcoming migration. The contract pattern we built for the first tenancy crossing ended up being reused cleanly across subsequent migrations with zero downstream consumer code changes.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   pradutta.com — Editorial Monograph Design System
+   pradutta.com · Editorial Monograph Design System
    Light default (warm archival paper) + optional warm charcoal dark mode.
    ========================================================================== */
 
@@ -224,9 +224,11 @@ h4 {
 
 .wordmark {
   font-family: var(--ff-serif);
+  font-style: italic;
   font-weight: 500;
-  font-size: 1.15rem;
-  letter-spacing: -0.015em;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -322,8 +324,37 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
 /* ===== HERO ===== */
 .hero {
-  padding: 68px 0 56px;
+  padding: 64px 0 56px;
   border-bottom: 1px solid var(--border);
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 28px 48px;
+  align-items: start;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-portrait {
+  margin-top: 8px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 168px;
+  flex-shrink: 0;
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .hero-kicker {
@@ -1244,7 +1275,16 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
     display: inline-flex;
   }
   .hero {
-    padding: 44px 0 40px;
+    padding: 40px 0 40px;
+  }
+  .hero-top {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero-portrait {
+    order: -1;
+    width: 108px;
+    margin-top: 0;
   }
   .band {
     padding: 40px 0;
