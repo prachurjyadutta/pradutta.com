@@ -1,24 +1,24 @@
 /**
  * Sanitized RFC-style architecture case studies grounded strictly in public
- * resume achievements across Kanerika Software (OneTrust AI Governance) and Oracle.
+ * resume achievements across Kanerika Software (internal initiative) and Oracle.
  */
 
 export const caseStudies = [
   {
-    slug: 'ai-governance-and-agentic-factory',
-    title: 'AI Governance Evaluation & Multi-Agent Software Factory',
-    shortTitle: 'AI Governance & Agentic Factory',
-    org: 'Kanerika Software · OneTrust Engagement',
+    slug: 'agentic-software-factory',
+    title: 'Multi-Agent Software Factory',
+    shortTitle: 'Agentic Software Factory',
+    org: 'Kanerika Software · Internal AI Platform Initiative',
     period: '2026 – Present',
-    role: 'Engineering Manager & AI Platform Architect',
+    role: 'Creator & Platform Architect',
     summary:
-      'Leading technical direction and two engineering teams (10–12 engineers) building evaluation and observability for OneTrust’s AI Governance platform, alongside architecting a multi-agent software factory on self-hosted Qwen for enterprise client proofs of concept.',
+      'Designed and built an internal multi-agent software factory at Kanerika using OpenCode, Spec Kit, and a self-hosted Qwen model, splitting delivery across PM, architect, developer, QA, and DevOps personas to turn a single specification into a working full-stack application.',
     outcome:
-      'Shipped production AI governance evaluation & observability across two teams, onboarded ~100 engineers onto shared platform practices, and turned single product specs into working full-stack PoCs (docs, API collection, frontend, backend).',
-    stack: ['Agentic AI', 'LLM Evaluation', 'AI Observability', 'OpenCode', 'Spec Kit', 'Self-Hosted Qwen', 'Azure AI Foundry', 'Microsoft Fabric'],
+      'Converted single product specifications into working full-stack applications (documentation, API collections, frontend, and backend) to accelerate enterprise client proofs of concept, including an AI operating system demo.',
+    stack: ['Agentic AI', 'Multi-Agent Systems', 'OpenCode', 'Spec Kit', 'Self-Hosted Qwen', 'Spec-Driven Development'],
     diagramCaption:
-      'Figure 1: Spec-driven multi-agent software factory pipeline (top) paired with production LLM evaluation and observability feedback loops (bottom).',
-    diagramSvg: `<svg viewBox="0 0 740 270" role="img" aria-label="Architecture diagram of multi-agent software factory and LLM evaluation observability loop" xmlns="http://www.w3.org/2000/svg">
+      'Figure 1: Spec-driven multi-agent software factory pipeline at Kanerika with artifact-gated handoffs across specialized personas.',
+    diagramSvg: `<svg viewBox="0 0 740 190" role="img" aria-label="Architecture diagram of Kanerika multi-agent software factory pipeline" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
@@ -30,104 +30,82 @@ export const caseStudies = [
 
   <text x="16" y="24" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.06em">SPEC-DRIVEN MULTI-AGENT SOFTWARE FACTORY (OPENCODE + SPEC KIT + SELF-HOSTED QWEN)</text>
 
-  <rect x="16" y="38" width="112" height="62" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
-  <text x="72" y="64" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Single Spec</text>
-  <text x="72" y="82" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="10">Requirements</text>
+  <rect x="16" y="42" width="112" height="68" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+  <text x="72" y="70" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Single Spec</text>
+  <text x="72" y="88" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="10">Requirements</text>
 
-  <line x1="128" y1="69" x2="156" y2="69" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-a)"/>
+  <line x1="128" y1="76" x2="156" y2="76" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-a)"/>
 
-  <rect x="160" y="34" width="388" height="70" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
-  <text x="174" y="53" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">PERSONA ORCHESTRATION (SELF-HOSTED QWEN)</text>
-  <rect x="174" y="62" width="62" height="30" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
-  <text x="205" y="81" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">PM</text>
-  <rect x="246" y="62" width="76" height="30" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
-  <text x="284" y="81" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">Architect</text>
-  <rect x="332" y="62" width="70" height="30" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
-  <text x="367" y="81" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">Dev</text>
-  <rect x="412" y="62" width="54" height="30" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
-  <text x="439" y="81" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">QA</text>
-  <rect x="476" y="62" width="60" height="30" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
-  <text x="506" y="81" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">DevOps</text>
+  <rect x="160" y="38" width="388" height="76" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="174" y="57" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">PERSONA ORCHESTRATION (SELF-HOSTED QWEN)</text>
+  <rect x="174" y="68" width="62" height="32" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+  <text x="205" y="88" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">PM</text>
+  <rect x="246" y="68" width="76" height="32" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+  <text x="284" y="88" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">Architect</text>
+  <rect x="332" y="68" width="70" height="32" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+  <text x="367" y="88" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">Dev</text>
+  <rect x="412" y="68" width="54" height="32" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+  <text x="439" y="88" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">QA</text>
+  <rect x="476" y="68" width="60" height="32" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+  <text x="506" y="88" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10">DevOps</text>
 
-  <line x1="548" y1="69" x2="576" y2="69" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-a-acc)"/>
+  <line x1="548" y1="76" x2="576" y2="76" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-a-acc)"/>
 
-  <rect x="580" y="38" width="144" height="62" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
-  <text x="652" y="63" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Working App</text>
-  <text x="652" y="81" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Docs · API · UI · BE</text>
+  <rect x="580" y="42" width="144" height="68" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+  <text x="652" y="70" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Working App</text>
+  <text x="652" y="88" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Docs · API · UI · BE</text>
 
-  <line x1="16" y1="130" x2="724" y2="130" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
-
-  <text x="16" y="154" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.06em">PRODUCTION AI GOVERNANCE — EVALUATION &amp; OBSERVABILITY PLANE</text>
-
-  <rect x="16" y="170" width="154" height="68" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
-  <text x="93" y="198" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Enterprise AI Apps</text>
-  <text x="93" y="216" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Prompts · Agents · RAG</text>
-
-  <line x1="170" y1="204" x2="206" y2="204" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-a)"/>
-
-  <rect x="210" y="170" width="164" height="68" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
-  <text x="292" y="198" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Observability Traces</text>
-  <text x="292" y="216" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Latency · Drift · Audit</text>
-
-  <line x1="374" y1="204" x2="410" y2="204" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-a)"/>
-
-  <rect x="414" y="170" width="146" height="68" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
-  <text x="487" y="198" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Eval Pipelines</text>
-  <text x="487" y="216" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Quality · Policy Checks</text>
-
-  <line x1="560" y1="204" x2="594" y2="204" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-a-acc)"/>
-
-  <rect x="598" y="170" width="126" height="68" rx="5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
-  <text x="661" y="198" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Governance Gate</text>
-  <text x="661" y="216" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Risk &amp; Compliance</text>
+  <rect x="160" y="134" width="388" height="38" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="354" y="157" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="10">Artifact Gates: Specs · Contracts · API Collection · Automated Checks</text>
+  <line x1="354" y1="114" x2="354" y2="132" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#arr-a)"/>
 </svg>`,
     sections: [
       {
         heading: 'Context & Constraints',
         paragraphs: [
-          'Enterprise AI adoption stalls between prototype and production for two recurring reasons: organizations lack objective evaluation and runtime observability to govern non-deterministic models, and engineering teams spend weeks on boilerplate scaffolding before stakeholders can validate an architecture.',
-          'At Kanerika Software, my scope spans both sides of this gap: setting technical direction and delivery execution for two engineering teams (10–12 engineers) building evaluation and observability capabilities for OneTrust’s AI Governance platform, while architecting reusable agentic platforms—including a spec-driven multi-agent software factory and enterprise architectures across Azure AI Foundry, Microsoft Fabric, and Microsoft 365.',
+          'Engineering teams building enterprise proofs of concept often lose weeks on boilerplate scaffolding, mismatched API contracts, and undocumented prototypes before stakeholders can validate an idea.',
+          'As an internal initiative at Kanerika Software, I wanted to test whether spec-driven development paired with a self-hosted open-weights model could compress the path from a single requirements document to a working, inspectable full-stack application without sending sensitive prospect specifications to external model APIs.',
         ],
       },
       {
-        heading: 'Architecture & Technical Direction',
+        heading: 'Architecture & Workflow',
         bullets: [
-          '<strong>Evaluation &amp; observability as first-class platform contracts:</strong> Rather than treating LLM evaluation as an ad-hoc notebook step, our teams structure telemetry capture, evaluation runs, and governance findings as durable platform primitives with clear schemas, code review gates, and predictable delivery cadences across both streams.',
-          '<strong>Spec-driven multi-agent software factory:</strong> Built on OpenCode and Spec Kit backed by a self-hosted Qwen model, splitting delivery into explicit persona boundaries—PM, Architect, Developer, QA, and DevOps. Each stage writes structured artifacts (spec, architecture contract, API collection, backend, frontend, deployment config) rather than relying on one giant unverified prompt.',
-          '<strong>Scaling engineering standards across ~100 engineers:</strong> Designed and ran a two-day platform onboarding curriculum plus project-specific deep dives for a wave of ~100 engineers joining OneTrust engagements, paired with a structured hiring rubric (scorecards, 80-question bank with answer keys and practical tests, and an AI-fluency assessment across 75+ interviews).',
+          '<strong>Explicit persona decomposition:</strong> Built on OpenCode and Spec Kit, the workflow divides execution across five distinct personas: PM, Architect, Developer, QA, and DevOps. Each persona operates on bounded responsibilities rather than one sprawling unverified prompt.',
+          '<strong>Structured intermediate artifacts:</strong> Every stage emits inspectable deliverables before downstream execution starts, including product specifications, architectural boundaries, runnable API collections, backend services, frontend UI, and deployment configuration.',
+          '<strong>Self-hosted Qwen inference:</strong> Running a self-hosted Qwen model keeps specification and code context inside controlled infrastructure while providing predictable compute costs during iterative multi-agent loops.',
+          '<strong>Rapid enterprise validation:</strong> Used the pipeline to generate working client proofs of concept, including an interactive AI operating system demo built from a single specification.',
         ],
       },
     ],
     tradeoffs: [
       {
-        decision: 'Explicit multi-persona pipeline (PM → Architect → Dev → QA → DevOps) on Spec Kit',
+        decision: 'Explicit multi-persona pipeline (PM, Architect, Dev, QA, DevOps) on Spec Kit',
         alternative: 'Single general-purpose coding agent operating directly from a free-form prompt',
         rationale:
-          'Separating specification, architecture, implementation, and verification creates inspectable intermediate artifacts and dramatically lowers silent hallucination drift in full-stack client PoCs.',
+          'Separating specification, architecture, implementation, and verification produces inspectable intermediate artifacts and sharply reduces silent drift across full-stack prototypes.',
       },
       {
         decision: 'Self-hosted Qwen model for internal software factory workflows',
         alternative: 'Routing all exploratory enterprise PoC specs through external hosted LLM APIs',
         rationale:
-          'Eliminates data-residency concerns for sensitive prospect specs, gives deterministic cost control during iterative agent loops, and proves architecture viability under strict enterprise privacy constraints.',
+          'Eliminates data-residency concerns for sensitive prospect specifications, keeps iterative agent loops cost-predictable, and proves viability under strict enterprise privacy rules.',
       },
       {
-        decision: 'Standardized two-day platform ramp-up + structured 80-question hiring bar',
-        alternative: 'Team-by-team ad-hoc shadowing and unstructured technical interviews',
+        decision: 'Artifact-gated stage handoffs with API collections and tests',
+        alternative: 'Unchecked end-to-end code generation directly into a repository',
         rationale:
-          'When scaling an engagement by ~100 engineers, informal tribal knowledge breaks design consistency. Standardized onboarding and calibrated AI-fluency rubrics protect code quality without turning senior leads into permanent bottlenecks.',
+          'Verifying contracts and documentation at each stage lets engineers step in, correct assumptions early, and reuse outputs reliably across client demos.',
       },
     ],
     guardrails: [
-      '<strong>Artifact-gated handoffs:</strong> Every agent persona emits verifiable specs, API collections, or test outputs before the next stage executes.',
-      '<strong>Human-in-the-loop design &amp; code review:</strong> Production governance code paths require explicit architecture review and automated evaluation checks prior to release.',
-      '<strong>Calibrated AI-fluency interviewing:</strong> Evaluates engineers on systems fundamentals, debugging, and critical review of AI-generated code—not prompt tricks.',
+      '<strong>Artifact-gated handoffs:</strong> Every persona emits structured specs, API collections, or test outputs before the next stage executes.',
+      '<strong>Human-in-the-loop architecture review:</strong> Generated code is treated as an accelerated draft that still goes through explicit engineering review before client demonstrations or downstream reuse.',
+      '<strong>Local data boundary:</strong> Self-hosted inference ensures confidential specifications never leave controlled infrastructure.',
     ],
     impact: [
-      'Delivered evaluation and observability capabilities across two engineering teams (10–12 engineers) for OneTrust’s AI Governance platform.',
-      'Onboarded ~100 engineers through a repeatable two-day platform ramp-up and deep-dive program.',
-      'Used the self-hosted agentic software factory to build working enterprise client PoCs—including an AI operating system demo—from a single specification.',
-      'Completed 75+ technical interviews across Senior AI Engineer, AI Architect, Java, and Engineering Manager roles using a unified scorecard and 80-question bank.',
+      'Turned a single product specification into a working application with docs, API collection, frontend, and backend.',
+      'Accelerated enterprise client proofs of concept at Kanerika, including an AI operating system demo.',
+      'Established a repeatable internal blueprint for spec-driven development with AI coding agents.',
     ],
   },
   {
@@ -138,12 +116,12 @@ export const caseStudies = [
     period: '2025 – 2026',
     role: 'Project Lead & Principal Architect',
     summary:
-      'Designed and shipped a reusable database-native framework for asynchronous invocation of Fusion AI Studio agents directly from Oracle databases—with token caching, isolated transactions, job scheduling, and full audit trails—automating FCPA compliance classification.',
+      'Designed and shipped a reusable database-native framework for asynchronous invocation of Fusion AI Studio agents directly from Oracle databases, complete with token caching, isolated transactions, job scheduling, and full audit trails to automate FCPA compliance classification.',
     outcome:
       'New AI agents onboard with zero infrastructure changes; powers automated FCPA compliance classification across Oracle’s global customer data, removing hundreds of hours of expert manual review daily.',
     stack: ['Oracle DB', 'PL/SQL', 'Fusion AI Studio', 'Async Job Scheduling', 'Token Caching', 'Audit Trails'],
     diagramCaption:
-      'Figure 2: Asynchronous DB-native AI agent execution path isolating external LLM latency and failure modes from core transactional tables.',
+      'Figure 2: Asynchronous DB-native AI agent execution path isolating external AI latency and failure modes from core transactional tables.',
     diagramSvg: `<svg viewBox="0 0 740 240" role="img" aria-label="Architecture diagram of DB-native async AI agent integration framework" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -192,7 +170,7 @@ export const caseStudies = [
       {
         heading: 'Context & Constraints',
         paragraphs: [
-          'Global customer master data required Foreign Corrupt Practices Act (FCPA) compliance classification across incoming and updated accounts. Manual expert review consumed hundreds of hours daily, yet calling LLM agents synchronously from transactional database workflows was unacceptable: LLM latency is measured in seconds, external endpoints fail unpredictably, and regulatory compliance demands complete, tamper-evident audit trails.',
+          'Global customer master data required Foreign Corrupt Practices Act (FCPA) compliance classification across incoming and updated accounts. Manual expert review consumed hundreds of hours daily, yet calling AI agents synchronously from transactional database workflows was unacceptable: model latency is measured in seconds, external endpoints fail unpredictably, and regulatory compliance demands complete, tamper-evident audit trails.',
           'Equally important, FCPA classification was only the first AI use case on the customer data platform. Building a one-off integration pipeline with separate middleware deployments for every new agent would slow onboarding to weeks per workflow.',
         ],
       },
@@ -200,8 +178,8 @@ export const caseStudies = [
         heading: 'Architecture',
         bullets: [
           '<strong>Decoupled asynchronous invocation:</strong> Core customer writes enqueue classification jobs rather than blocking on external HTTP calls. A scheduled DB-native dispatcher manages polling, retries, and job-status transitions cleanly.',
-          '<strong>Isolated transactions &amp; token caching:</strong> Auth tokens for Fusion AI Studio are cached and refreshed centrally inside isolated autonomous transactions, preventing auth bursts under batch load and ensuring status/audit commits survive downstream failures.',
-          '<strong>Pluggable registry model:</strong> Agent endpoint metadata, payload mappings, and retry policies are configuration-driven—meaning new Fusion AI Studio agents onboard with zero new microservices, containers, or infrastructure changes.',
+          '<strong>Isolated transactions &amp; token caching:</strong> Auth tokens for Fusion AI Studio are cached and refreshed centrally inside isolated autonomous transactions, preventing auth bursts under batch load and ensuring status and audit commits survive downstream failures.',
+          '<strong>Pluggable registry model:</strong> Agent endpoint metadata, payload mappings, and retry policies are configuration-driven. New Fusion AI Studio agents onboard with zero new microservices, containers, or infrastructure changes.',
           '<strong>Full regulatory auditability:</strong> Every invocation records payload state, job lifecycle timestamps, token-safe execution metadata, and classification outputs for downstream compliance audits.',
         ],
       },
@@ -217,7 +195,7 @@ export const caseStudies = [
         decision: 'Isolated autonomous transactions for job state &amp; audit logging',
         alternative: 'Coupling audit/status updates to the caller’s primary business transaction',
         rationale:
-          'If an external LLM call times out or a downstream update rolls back, audit logs and failure states must never vanish with the rollback. Isolated transactions guarantee observability under partial failure.',
+          'If an external agent call times out or a downstream update rolls back, audit logs and failure states must never vanish with the rollback. Isolated transactions guarantee observability under partial failure.',
       },
       {
         decision: 'Centralized token caching with expiry-aware refresh',
@@ -227,7 +205,7 @@ export const caseStudies = [
       },
     ],
     guardrails: [
-      '<strong>Blast-radius isolation:</strong> External AI latency or outages degrade only asynchronous classification queues—never blocking core Sales/Finance customer operations.',
+      '<strong>Blast-radius isolation:</strong> External AI latency or outages degrade only asynchronous classification queues, never blocking core Sales or Finance customer operations.',
       '<strong>Idempotent job-status machine:</strong> Explicit queued / in-flight / succeeded / retryable-failed transitions prevent duplicate classification storms.',
       '<strong>End-to-end audit trail:</strong> Satisfies legal and regulatory review requirements for automated FCPA compliance decisions.',
     ],
@@ -243,7 +221,7 @@ export const caseStudies = [
     shortTitle: 'NextGen CDP & Data Migrations',
     org: 'Oracle · Customer Data Management',
     period: '2019 – 2026',
-    role: 'Project Lead (2025–2026) · Technical Lead (2019–2025)',
+    role: 'Project Lead (2025 – 2026) · Technical Lead (2019 – 2025)',
     summary:
       'Six years as sole technical owner of Oracle’s 100M+ record Customer Data Management platform, followed by leading its ground-up monolith-to-microservices re-architecture, Cross-Org Data API, and cloud-native Annual Sales Territory Migration platform.',
     outcome:
@@ -310,16 +288,16 @@ export const caseStudies = [
       {
         heading: 'Context & Constraints',
         paragraphs: [
-          'Oracle’s internal Customer Data Management platform serves as the master-data backbone for 100M+ party records shared across global Sales and Finance. As sole technical owner for six years across 10+ PI cycles, I had to evolve a decade-old monolith without risking downstream financial or territory disruptions—aligning legal, finance, operations, and 10+ contributors on every major release.',
-          'In 2025–2026, I led a team of 4–5 engineers on NextGen CRA: re-architecting the monolith into cloud-native microservices while simultaneously replacing fragile fiscal year-end territory migration scripts and insulating downstream Sales Planning consumers from database tenancy moves.',
+          'Oracle’s internal Customer Data Management platform serves as the master-data backbone for 100M+ party records shared across global Sales and Finance. As sole technical owner for six years across 10+ PI cycles, I evolved a decade-old monolith without risking downstream financial or territory disruptions, aligning legal, finance, operations, and 10+ contributors on every major release.',
+          'In 2025 – 2026, I led a team of 4–5 engineers on NextGen CRA: re-architecting the monolith into cloud-native microservices while simultaneously replacing fragile fiscal year-end territory migration scripts and insulating downstream Sales Planning consumers from database tenancy moves.',
         ],
       },
       {
         heading: 'Key Architectural Pillars',
         bullets: [
           '<strong>Cloud-native microservices replacement:</strong> Replaced monolithic batch and query paths with Java Spring Boot and Python FastAPI services, OpenSearch for distributed entity search, Kafka for event streaming, and Helm-managed deployments on OCI Kubernetes (OKE).',
-          '<strong>Composable 6-stage self-service pipeline:</strong> Standardized every data operation onto a single invariant-enforcing pipeline—<em>upload → load → automated veto → staging → execution → reporting</em>. Grew self-service coverage from 10 to 20+ operation types (merges, inactivations, bulk classification, fraud automation, territory migration, AI-assisted duplicate detection), eliminating daily engineering involvement in routine data ops.',
-          '<strong>Cross-Org Data API &amp; tenancy boundary abstraction:</strong> Built a DB-backed REST contract over the customer database consumed by 3+ downstream Sales Planning teams so underlying database tenancies could migrate with zero consumer code changes—a pattern later reused for subsequent tenancy migrations.',
+          '<strong>Composable 6-stage self-service pipeline:</strong> Standardized every data operation onto a single invariant-enforcing pipeline: <em>upload → load → automated veto → staging → execution → reporting</em>. Grew self-service coverage from 10 to 20+ operation types (merges, inactivations, bulk classification, fraud automation, territory migration, AI-assisted duplicate detection), eliminating daily engineering involvement in routine data ops.',
+          '<strong>Cross-Org Data API &amp; tenancy boundary abstraction:</strong> Built a DB-backed REST contract over the customer database consumed by 3+ downstream Sales Planning teams so underlying database tenancies could migrate with zero consumer code changes. That pattern was later reused for subsequent tenancy migrations.',
           '<strong>Annual Sales Territory Migration platform:</strong> Replaced a brittle laptop-run fiscal year-end script with a cloud-native Python/FastAPI service on OKE and a Streamlit operational control surface, migrating 4–5M rows at fiscal year-end.',
         ],
       },

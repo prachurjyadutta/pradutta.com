@@ -60,14 +60,24 @@ export function renderHomePage(posts) {
   <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <p class="hero-kicker">Distributed Systems &amp; AI Platform Engineering · ${escapeHtml(siteConfig.location.city)}, ${escapeHtml(siteConfig.location.country)}</p>
-      <h1>${escapeHtml(siteConfig.name)}</h1>
-      <p class="hero-lead">
-        Backend and AI platform architect with <strong>16 years of experience</strong> building distributed systems and production AI at enterprise scale. Currently leading technical direction and two engineering teams (10–12 engineers) at <strong>Kanerika Software</strong> delivering evaluation and observability for OneTrust’s AI Governance platform, while architecting agentic AI platforms for enterprise clients.
-      </p>
-      <p class="hero-secondary">
-        Previously spent <strong>10+ years at Oracle</strong> leading the monolith-to-microservices re-architecture of Oracle’s Customer Data Platform (Java/Spring Boot, Python/FastAPI, Kafka, OpenSearch, Kubernetes on OCI), building a database-native AI agent framework automating FCPA compliance classification, and serving six years as sole technical owner of a 100M+ record master-data platform. Earlier co-founded a D2C startup.
-      </p>
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="hero-kicker">Distributed Systems &amp; AI Platform Engineering · ${escapeHtml(siteConfig.location.city)}, ${escapeHtml(siteConfig.location.country)}</p>
+          <h1>${escapeHtml(siteConfig.name)}</h1>
+          <p class="hero-lead">
+            Backend and AI platform architect with <strong>16 years of experience</strong> building distributed systems and production AI at enterprise scale. Currently leading technical direction and two engineering teams (10–12 engineers) at <strong>Kanerika Software</strong> delivering evaluation and observability capabilities for OneTrust’s AI Governance platform, while architecting agentic AI platforms and an internal multi-agent software factory for enterprise clients.
+          </p>
+          <p class="hero-secondary">
+            Previously spent <strong>10+ years at Oracle</strong> leading the monolith-to-microservices re-architecture of Oracle’s Customer Data Platform (Java/Spring Boot, Python/FastAPI, Kafka, OpenSearch, Kubernetes on OCI), building a database-native AI agent framework automating FCPA compliance classification, and serving six years as sole technical owner of a 100M+ record master-data platform. Earlier co-founded a D2C startup.
+          </p>
+        </div>
+        <div class="hero-portrait">
+          <picture>
+            <source srcset="/assets/portrait.webp" type="image/webp" />
+            <img src="/assets/portrait.jpg" alt="${escapeHtml(siteConfig.name)}" width="168" height="168" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+      </div>
       <div class="hero-links">
         <a href="#systems">Architecture Case Studies</a>
         <a href="/blog/">Weekly Engineering Blog</a>
@@ -127,10 +137,10 @@ export function renderHomePage(posts) {
               <span class="role-period">Aug 2026 – Present</span>
             </div>
             <div class="role-org">Kanerika Software · Hyderabad</div>
-            <p class="role-scope">OneTrust AI Governance engagement, AI platform architecture, and technical hiring bar</p>
+            <p class="role-scope">OneTrust AI Governance engagement, internal AI platform initiatives, and technical hiring bar</p>
             <ul class="role-bullets">
-              <li>Lead technical direction, design and code reviews, delivery planning, and client architecture communication across <strong>two engineering teams (10–12 engineers)</strong> building evaluation and observability capabilities for OneTrust’s AI Governance platform.</li>
-              <li>Built an <strong>agentic software factory</strong>—multi-agent PM, architect, developer, QA, and DevOps personas on OpenCode and Spec Kit backed by a self-hosted Qwen model—turning a single spec into a working application with docs, API collection, frontend, and backend for client PoCs including an AI operating system demo.</li>
+              <li>Lead technical direction, design and code reviews, delivery planning, and client communication across <strong>two engineering teams (10–12 engineers)</strong> building evaluation and observability capabilities for OneTrust’s AI Governance platform.</li>
+              <li>Initiated and built Kanerika’s internal <strong>agentic software factory</strong> (multi-agent PM, architect, developer, QA, and DevOps personas on OpenCode and Spec Kit with a self-hosted Qwen model), turning a single spec into a working application with docs, API collection, frontend, and backend for client PoCs including an AI operating system demo.</li>
               <li>Architected enterprise AI proofs of concept across cloud platforms: a governed agent platform, a ChatGPT Enterprise and Microsoft 365 integration, and demand forecasting on Microsoft Fabric.</li>
               <li>Designed and ran onboarding for a wave of <strong>~100 engineers</strong> joining Kanerika’s OneTrust engagements (two-day platform ramp-up followed by project deep dives).</li>
               <li>Interview panelist for Senior AI Engineer, AI Architect, Java, and Engineering Manager roles (<strong>75+ technical interviews</strong>); built a structured hiring system with scorecards, an 80-question bank with answer keys and tests, and an AI-fluency assessment.</li>
@@ -186,10 +196,10 @@ export function renderHomePage(posts) {
           <h3>Earlier Roles</h3>
           <div class="earlier-list">
             <p class="earlier-item">
-              <strong>IT Consultant, Oracle Incentive Compensation · Oracle</strong> <span class="mono">(Mar 2013 – Jul 2016)</span> — Implemented Oracle Incentive Compensation on Oracle EBS for enterprise customers; PL/SQL development and SQL tuning over millions of transactions.
+              <strong>IT Consultant, Oracle Incentive Compensation · Oracle</strong> <span class="mono">(Mar 2013 – Jul 2016)</span>: Implemented Oracle Incentive Compensation on Oracle EBS for enterprise customers; PL/SQL development and SQL tuning over millions of transactions.
             </p>
             <p class="earlier-item">
-              <strong>Systems Engineer · Infosys</strong> <span class="mono">(Jul 2010 – Feb 2013)</span> — Requirements engineering and business analysis; lead BA on enterprise delivery projects.
+              <strong>Systems Engineer · Infosys</strong> <span class="mono">(Jul 2010 – Feb 2013)</span>: Requirements engineering and business analysis; lead BA on enterprise delivery projects.
             </p>
           </div>
         </div>
@@ -226,11 +236,11 @@ export function renderHomePage(posts) {
       <div class="ledger-content">
         <article class="oss-entry">
           <div class="oss-header">
-            <h3>docklaw — Self-Hosted AI Assistant Setup</h3>
+            <h3>docklaw: Self-Hosted AI Assistant Setup</h3>
             <span class="mono" style="color:var(--muted);">Docker · OpenClaw · OpenRouter · 2026</span>
           </div>
           <p class="study-summary" style="margin-bottom:0;">
-            A reproducible Docker setup for running OpenClaw (an open-source self-hosted AI assistant) on constrained hardware—tested on an 8 GB RAM Intel MacBook Pro 2015 without a GPU. Covers Rancher Desktop, Docker Compose, OpenRouter API routing, Telegram bot integration, and a patched <code>entrypoint.sh</code> resolving OOM crashes, nginx startup failures, and CLI/gateway state mismatches.
+            A reproducible Docker setup for running OpenClaw (an open-source self-hosted AI assistant) on constrained hardware, tested on an 8 GB RAM Intel MacBook Pro 2015 without a GPU. Covers Rancher Desktop, Docker Compose, OpenRouter API routing, Telegram bot integration, and a patched <code>entrypoint.sh</code> resolving OOM crashes, nginx startup failures, and CLI/gateway state mismatches.
           </p>
           <div class="oss-links">
             <a class="text-link" href="/projects/">Read project overview →</a>
@@ -257,7 +267,7 @@ export function renderHomePage(posts) {
             </tr>
             <tr>
               <th scope="row">AI Platforms</th>
-              <td>Agentic AI &amp; multi-agent systems, MCP, LangGraph, RAG &amp; vector search, LLM evaluation, AI observability, AI governance, spec-driven development with AI coding agents</td>
+              <td>Agentic AI &amp; multi-agent systems, MCP, LangGraph, RAG &amp; vector search, AI evaluation &amp; observability, AI governance, spec-driven development with AI coding agents</td>
             </tr>
             <tr>
               <th scope="row">Cloud &amp; Data Platforms</th>
@@ -295,7 +305,7 @@ export function renderHomePage(posts) {
       </div>
       <div class="ledger-content">
         <p class="contact-prose">
-          Open to Staff / Principal backend and AI platform engineering roles, as well as technical conversations on distributed systems, agentic AI, and LLM evaluation. Email is the fastest way to reach me.
+          Open to Staff / Principal backend and AI platform engineering roles, as well as technical conversations on distributed systems, agentic AI, and AI governance (evaluation and observability). Email is the fastest way to reach me.
         </p>
         <div class="contact-list">
           <div class="contact-row">
@@ -447,7 +457,7 @@ export function renderCaseStudyPage(study, index) {
   `;
 
   return renderLayout({
-    title: `${study.title} — ${siteConfig.name}`,
+    title: `${study.title} · ${siteConfig.name}`,
     description: study.summary,
     canonicalPath: `/work/${study.slug}/`,
     ogType: 'article',
@@ -509,9 +519,9 @@ export function renderBlogIndexPage(posts) {
   `;
 
   return renderLayout({
-    title: `Blog — ${siteConfig.name}`,
+    title: `Blog · ${siteConfig.name}`,
     description:
-      'Weekly engineering writing by Prachurjya Dutta on distributed systems, backend architecture, LLM evaluation, and self-hosted AI tools.',
+      'Weekly engineering writing by Prachurjya Dutta on distributed systems, backend architecture, AI governance (evaluation and observability), and self-hosted AI tools.',
     canonicalPath: '/blog/',
     ogType: 'website',
     activeNav: 'blog',
@@ -520,7 +530,7 @@ export function renderBlogIndexPage(posts) {
         '@type': 'Blog',
         '@id': `${siteConfig.url}/blog/#blog`,
         url: `${siteConfig.url}/blog/`,
-        name: `${siteConfig.name} — Engineering Blog`,
+        name: `${siteConfig.name} · Engineering Blog`,
         author: { '@id': `${siteConfig.url}/#person` },
       },
     ],
@@ -573,7 +583,7 @@ export function renderBlogPostPage(post, prevPost, nextPost) {
   `;
 
   return renderLayout({
-    title: `${post.title} — ${siteConfig.name}`,
+    title: `${post.title} · ${siteConfig.name}`,
     description: post.summary,
     canonicalPath: `/blog/${post.slug}/`,
     ogType: 'article',
@@ -665,7 +675,7 @@ export function renderProjectsPage() {
         </div>
         <h2 style="margin-top:6px;">docklaw: Self-Hosted AI Assistant Setup</h2>
         <p>
-          A reproducible Docker setup for running <strong>OpenClaw</strong> (an open-source self-hosted AI assistant) on constrained hardware—tested end-to-end on a <strong>MacBook Pro 2015 (Intel, 8 GB RAM, macOS 12)</strong> without a GPU. Covers Rancher Desktop, Docker Compose, OpenRouter API routing across five providers, and Telegram bot integration in roughly 30 minutes from scratch.
+          A reproducible Docker setup for running <strong>OpenClaw</strong> (an open-source self-hosted AI assistant) on constrained hardware, tested end-to-end on a <strong>MacBook Pro 2015 (Intel, 8 GB RAM, macOS 12)</strong> without a GPU. Covers Rancher Desktop, Docker Compose, OpenRouter API routing across five providers, and Telegram bot integration in roughly 30 minutes from scratch.
         </p>
         <p>
           Includes a patched <code>entrypoint.sh</code> that eliminates OOM crashes, nginx startup failures, and CLI/gateway state-directory mismatches that otherwise break the default installation on low-RAM machines.
@@ -683,11 +693,11 @@ export function renderProjectsPage() {
           </div>
           <div class="summary-box">
             <h3>Solution</h3>
-            <p>A single patched <code>entrypoint.sh</code>, <code>docker-compose.yml</code>, and step-by-step setup guide configured purely through <code>.env</code>—no manual JSON editing, no OOM crashes, and reliable nginx startup.</p>
+            <p>A single patched <code>entrypoint.sh</code>, <code>docker-compose.yml</code>, and step-by-step setup guide configured purely through <code>.env</code>, with no manual JSON editing, no OOM crashes, and reliable nginx startup.</p>
           </div>
           <div class="summary-box">
             <h3>Result</h3>
-            <p>Local web chat UI at <code>localhost:8080</code>, Telegram bot access, persistent workspace, scheduled tasks, web search, and skills—with no GPU and no mandatory cloud subscription.</p>
+            <p>Local web chat UI at <code>localhost:8080</code>, Telegram bot access, persistent workspace, scheduled tasks, web search, and skills, with no GPU and no mandatory cloud subscription.</p>
           </div>
         </div>
 
@@ -720,7 +730,7 @@ export function renderProjectsPage() {
   `;
 
   return renderLayout({
-    title: `Projects — ${siteConfig.name}`,
+    title: `Projects · ${siteConfig.name}`,
     description:
       'Open source projects and self-hosted AI tools by Prachurjya Dutta, including docklaw (Docker setup for OpenClaw on constrained hardware).',
     canonicalPath: '/projects/',
@@ -729,7 +739,7 @@ export function renderProjectsPage() {
     jsonLdNodes: [
       {
         '@type': 'CollectionPage',
-        name: `Projects — ${siteConfig.name}`,
+        name: `Projects · ${siteConfig.name}`,
         url: `${siteConfig.url}/projects/`,
         author: { '@id': `${siteConfig.url}/#person` },
       },
@@ -758,7 +768,7 @@ export function renderNotFoundPage() {
   `;
 
   return renderLayout({
-    title: `Page Not Found — ${siteConfig.name}`,
+    title: `Page Not Found · ${siteConfig.name}`,
     description: 'The requested page could not be found on pradutta.com.',
     canonicalPath: '/404.html',
     ogType: 'website',

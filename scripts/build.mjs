@@ -107,7 +107,7 @@ function buildRssXml(posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeHtml(siteConfig.name)} — Engineering Blog</title>
+    <title>${escapeHtml(siteConfig.name)} · Engineering Blog</title>
     <link>${siteConfig.url}/blog/</link>
     <atom:link href="${siteConfig.url}/rss.xml" rel="self" type="application/rss+xml" />
     <description>${escapeHtml(siteConfig.seo.defaultDescription)}</description>
@@ -158,17 +158,17 @@ ${urlsXml}
 `;
 }
 
-function buildLegacyProjectsRedirect() {
+function buildRedirectHtml(targetPath, label) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=/projects/" />
-  <link rel="canonical" href="${siteConfig.url}/projects/" />
-  <title>Redirecting to Projects…</title>
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(targetPath)}" />
+  <link rel="canonical" href="${siteConfig.url}${escapeHtml(targetPath)}" />
+  <title>Redirecting to ${escapeHtml(label)}...</title>
 </head>
 <body>
-  <p>Moved permanently to <a href="/projects/">/projects/</a>.</p>
+  <p>Moved permanently to <a href="${escapeHtml(targetPath)}">${escapeHtml(targetPath)}</a>.</p>
 </body>
 </html>
 `;
@@ -184,7 +184,11 @@ function main() {
   writeFile('index.html', renderHomePage(posts));
   writeFile('blog/index.html', renderBlogIndexPage(posts));
   writeFile('projects/index.html', renderProjectsPage());
-  writeFile('projects.html', buildLegacyProjectsRedirect());
+  writeFile('projects.html', buildRedirectHtml('/projects/', 'Projects'));
+  writeFile(
+    'work/ai-governance-and-agentic-factory/index.html',
+    buildRedirectHtml('/work/agentic-software-factory/', 'Multi-Agent Software Factory')
+  );
   writeFile('404.html', renderNotFoundPage());
 
   // 2. Architecture case studies
@@ -207,6 +211,8 @@ function main() {
   copyIfExists('src/styles.css', 'styles.css');
   copyIfExists('src/main.js', 'main.js');
   copyIfExists('src/favicon.svg', 'favicon.svg');
+  copyIfExists('src/assets/portrait.webp', 'assets/portrait.webp');
+  copyIfExists('src/assets/portrait.jpg', 'assets/portrait.jpg');
   copyIfExists('CNAME', 'CNAME');
   copyIfExists('robots.txt', 'robots.txt');
   copyIfExists('og-image.png', 'og-image.png');

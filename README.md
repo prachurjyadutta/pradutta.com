@@ -18,7 +18,7 @@ summary: "One-to-two sentence summary used on the blog index, homepage, RSS feed
 tags: [Distributed Systems, Agentic AI]
 ---
 
-Write standard Markdown here — headings, code fences, tables, blockquotes, and inline SVG diagrams are supported.
+Write standard Markdown here. Headings, code fences, tables, blockquotes, and inline SVG diagrams are supported.
 ```
 
 Then commit and push to `main`:
@@ -37,33 +37,14 @@ GitHub Actions (`.github/workflows/deploy.yml`) automatically builds `dist/` and
 > Set `draft: true` in frontmatter if you want to commit a work-in-progress post without publishing it yet.
 
 ### Confidentiality Convention
-Keep weekly posts and architecture write-ups focused on **generalizable engineering patterns, trade-offs, failure modes, and public metrics**—never confidential employer/client schemas, internal hostnames, or proprietary source code.
+Keep weekly posts and architecture write-ups focused on **generalizable engineering patterns, trade-offs, failure modes, and public metrics**, never confidential employer or client schemas, internal hostnames, or proprietary source code.
 
 ---
 
-## One-Time GitHub Pages Setup (Required After Pushing This Redesign)
+## Configuration (`src/site.config.mjs`)
 
-Because the site now builds Markdown posts into `dist/` via GitHub Actions:
-
-1. Open your repository on GitHub → **Settings** → **Pages**.
-2. Under **Build and deployment → Source**, switch from *Deploy from a branch* to **GitHub Actions**.
-3. Keep your custom domain set to `pradutta.com` with **Enforce HTTPS** checked (root `CNAME` is automatically copied into `dist/CNAME` on every build).
-
----
-
-## Enabling Cookie-Less Analytics
-
-Edit `src/site.config.mjs` and paste either a **Cloudflare Web Analytics** token or a **GoatCounter** site code:
-
-```js
-analytics: {
-  provider: 'cloudflare', // 'cloudflare' | 'goatcounter' | 'none'
-  cloudflareToken: 'YOUR_TOKEN_HERE',
-  goatcounterCode: '',
-}
-```
-
-When left empty, no third-party analytics script is emitted.
+- `wordmark`: Controls the italic header monogram (`pd` by default) while `name` (`Prachurjya Dutta`) stays intact for `<title>`, JSON-LD `Person`, RSS, and accessibility labels.
+- `analytics`: Supports both **Cloudflare Web Analytics** (`cloudflareToken`) and **GoatCounter** (`goatcounterCode`). Each provider is injected automatically when its token or site code is non-empty.
 
 ---
 
@@ -92,10 +73,11 @@ pradutta.com/
 │   ├── markdown.mjs               # Zero-dependency Markdown + frontmatter compiler
 │   └── preview.mjs                # Local static preview server
 ├── src/
-│   ├── site.config.mjs            # Site metadata, social links, analytics config
+│   ├── assets/                    # Optimized portrait images (WebP + JPEG)
+│   ├── site.config.mjs            # Site metadata, wordmark, social links, analytics
 │   ├── styles.css                 # Light editorial + dark toggle + print styles
 │   ├── main.js                    # Theme toggle, mobile drawer, copy email
-│   ├── favicon.svg                # Shared monogram favicon
+│   ├── favicon.svg                # Shared italic pd monogram favicon
 │   ├── data/case-studies.mjs      # RFC-style architecture case studies & SVG diagrams
 │   └── templates/                 # Layout shell and page templates
 ├── CNAME                          # Custom domain (pradutta.com)
@@ -111,4 +93,4 @@ Every page emits a unified JSON-LD `@graph` connecting `WebSite`, `Person` (`@id
 
 - Link `https://pradutta.com` consistently from your GitHub profile, repository homepages (including `docklaw`), and LinkedIn Featured/Contact sections.
 - If cross-posting weekly blog articles to Dev.to, Hashnode, or Medium, set the post's **canonical URL** to `https://pradutta.com/blog/<slug>/`.
-- Submit `https://pradutta.com/sitemap.xml` in Google Search Console after deploying.
+- Submit `https://pradutta.com/sitemap.xml` in Google Search Console.

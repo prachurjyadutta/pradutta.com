@@ -28,8 +28,9 @@ export function buildPersonNode() {
     '@type': 'Person',
     '@id': `${siteConfig.url}/#person`,
     name: siteConfig.name,
+    alternateName: siteConfig.wordmark,
     url: siteConfig.url,
-    image: siteConfig.seo.ogImage,
+    image: `${siteConfig.url}${siteConfig.portrait}`,
     jobTitle: `${siteConfig.currentRole} & ${siteConfig.roleHeadline}`,
     worksFor: {
       '@type': 'Organization',
@@ -130,7 +131,7 @@ export function renderLayout({
   <!-- Entity verification & syndication -->
   <link rel="me" href="${escapeHtml(siteConfig.social.linkedin)}" />
   <link rel="me" href="${escapeHtml(siteConfig.social.github)}" />
-  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(siteConfig.name)} — Blog RSS" href="${siteConfig.url}/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(siteConfig.name)} · Blog RSS" href="${siteConfig.url}/rss.xml" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Theme initialization before first paint (prevents flash on dark mode) -->
@@ -145,7 +146,7 @@ export function renderLayout({
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 
   <!-- Structured Data -->
@@ -157,7 +158,7 @@ export function renderLayout({
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="wordmark">${escapeHtml(siteConfig.name)}</a>
+      <a href="/" class="wordmark" aria-label="${escapeHtml(siteConfig.name)}, home">${escapeHtml(siteConfig.wordmark)}</a>
       <div class="header-right">
         <nav class="site-nav" aria-label="Primary">
           ${navLinksHtml}

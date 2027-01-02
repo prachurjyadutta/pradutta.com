@@ -5,7 +5,7 @@ summary: "How I turned a 2015 Intel MacBook Pro into a reliable self-hosted Open
 tags: [Open Source, Docker, Self-Hosted AI, DevOps]
 ---
 
-Most self-hosted AI guides assume either a cloud VM with generous memory or a recent Apple Silicon machine with 32 GB+ RAM. I wanted to see if an older **MacBook Pro 2015 (Intel, 8 GB RAM, macOS 12)** sitting on a desk could reliably run **OpenClaw**—an open-source self-hosted AI assistant—complete with a web UI, Telegram bot, persistent workspace, and scheduled tasks, with zero GPU.
+Most self-hosted AI guides assume either a cloud VM with generous memory or a recent Apple Silicon machine with 32 GB+ RAM. I wanted to see if an older **MacBook Pro 2015 (Intel, 8 GB RAM, macOS 12)** sitting on a desk could reliably run **OpenClaw** (an open-source self-hosted AI assistant) complete with a web UI, Telegram bot, persistent workspace, and scheduled tasks, with zero GPU.
 
 That experiment became [docklaw](https://github.com/prachurjyadutta/docklaw).
 
@@ -35,4 +35,4 @@ With the container lifecycle stabilized inside Rancher Desktop and inference rou
 
 ## What’s Next
 
-The full setup guide, patched entrypoint, and `docker-compose.yml` live in [github.com/prachurjyadutta/docklaw](https://github.com/prachurjyadutta/docklaw). I’ll be using this blog weekly to document more experiments across self-hosted agents, LLM evaluation harnesses, and backend architecture patterns.
+The full setup guide, patched entrypoint, and `docker-compose.yml` live in [github.com/prachurjyadutta/docklaw](https://github.com/prachurjyadutta/docklaw). I’ll be using this blog weekly to document more experiments across self-hosted agents, AI governance (evaluation and observability), and backend architecture patterns.
