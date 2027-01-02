@@ -330,8 +330,8 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
-  gap: 28px 48px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px 48px;
   align-items: start;
 }
 
@@ -340,12 +340,12 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 }
 
 .hero-portrait {
-  margin-top: 8px;
+  margin-top: 4px;
   padding: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  width: 168px;
+  width: 176px;
   flex-shrink: 0;
 }
 
@@ -1249,9 +1249,14 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 820px) {
-  .ledger-layout {
+  .ledger-layout,
+  .hero-top {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+  .hero-portrait {
+    width: 112px;
+    margin-top: 0;
   }
   .ledger-rail h2 {
     padding-top: 0;
@@ -1276,15 +1281,6 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
   }
   .hero {
     padding: 40px 0 40px;
-  }
-  .hero-top {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .hero-portrait {
-    order: -1;
-    width: 108px;
-    margin-top: 0;
   }
   .band {
     padding: 40px 0;
